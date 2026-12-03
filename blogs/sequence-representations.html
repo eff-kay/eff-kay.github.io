@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why sequences in computer science stop before the last number - Faizan Khan</title>
+    <link rel="canonical" href="https://faizank.substack.com/p/sequence-representations">
+    <link rel="stylesheet" href="../fonts/Serif/cmun-serif.css">
+    <link rel="icon" href="../favicon.png">
+    <style>
+        body { font-family: 'Computer Modern Serif', Georgia, serif; line-height: 1.7; max-width: 720px; margin: 0 auto; padding: 24px; color: #2d3436; background: #f9f9f9; }
+        h1 { font-size: 2em; line-height: 1.2; margin-bottom: 8px; }
+        .meta { color: #636e72; margin-bottom: 24px; }
+        p { margin: 16px 0; }
+        ul { padding-left: 24px; }
+        li { margin: 10px 0; }
+        code { font-size: 0.9em; background: #efefef; padding: 0.1em 0.25em; overflow-wrap: anywhere; }
+        a { color: #aa0000; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        a:focus-visible { outline: 2px solid #aa0000; outline-offset: 3px; }
+    </style>
+</head>
+<body>
+    <nav aria-label="Blog navigation"><a href="../blog.html">&larr; Back to blog</a></nav>
+    <main>
+        <article>
+            <h1>Why sequences in computer science stop before the last number</h1>
+            <div class="meta"><time datetime="2026-12-03">December 3, 2026</time> &middot; Faizan Khan &middot; <a href="https://faizank.substack.com/p/sequence-representations">Read on Substack</a></div>
+            <p>In computer science, sequences are represented with the last term excluded. So if you want to represent the sequence <code>2,3,4,5</code>. You would use <code>[2,6)</code>, or a half-open interval.</p>
+            <p>Programming languages follow the same convention. The above sequence in python would be <code>range(2,6)</code>.</p>
+            <p>Lets explore why we landed on this convention.</p>
+            <p>There are four ways to represent the numbers <code>2,3,4,5</code>.</p>
+            <ul>
+                <li><code>[2, 6)</code> , you include <code>2</code>, and then stop before <code>6</code>.</li>
+                <li><code>[2, 5]</code>, you include <code>2</code>, and include <code>5</code></li>
+                <li><code>(1,6)</code>, you don't include <code>1</code>, and start after <code>1</code>, and then stop before <code>6</code>.</li>
+                <li><code>(1, 5]</code>, you don't include <code>1</code>, and include <code>5</code>.</li>
+            </ul>
+            <p>All of these are relevant. But only one helps in carrying out other tasks easier, and there by makes it more elegant.</p>
+            <p>So say, we wanted to add <code>2,3,4,5</code> and <code>6,7,8</code> to combine the two sequences. If we start with the first representation,</p>
+            <p><code>[2,6) + [6,9) = [2,9)</code> , its symmetrical, and you can easily the end result, without having to write it out.</p>
+            <p>The second case would look something like the folowing,
+<code>[2,5] + [6,8] = [2,8]</code>, it actually doesn't look bad</p>
+            <p>third case
+<code>(1,6) + (5,9) = (1,9)</code>, this one is actually hard to reason about, because visually <code>6</code> in the first sequence, is higher than <code>5</code> in the second, in a sequence that representing increasing sequences.</p>
+            <p>Finally
+<code>(1,5] + (5,8] = (1,8]</code>, its hard to make sense, of this because <code>5</code> appears in both subsequences, even when they are supposed to represent increasing sequences.</p>
+            <p>So we are left with first, and second representations.</p>
+            <p>Now lets say we wanted to determine the length of a sequence. <code>[2,6)</code> tells you that there are exactly <code>6-2 = 4</code> elements in the sequence. For the case of <code>[2,5]</code>, you would have to add a 1. So length would be <code>5-2+1 = 4</code>, to get the exact <code>4</code> length of the sequence.</p>
+            <p>Similarly, empty sequences are also easy to define with the first representation. <code>[2,2)</code> contains zero element. In the second convention described above, you would have to define it as <code>[]</code>, which introduces another notation type.</p>
+            <p>In summary, a half-open interval representation, allows us to execute alof of operations, without having to learn new tricks or introduce more symbols.</p>
+        </article>
+    </main>
+</body>
+</html>
