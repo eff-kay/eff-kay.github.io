@@ -36,3 +36,4 @@ Similarly, empty sequences are also easy to define with the first representation
 
 In summary, a half-open interval representation, allows us to execute alof of operations, without having to learn new tricks or introduce more symbols. 
 
+*This is Essay 2 of 31. I’m writing something every day this December.*
