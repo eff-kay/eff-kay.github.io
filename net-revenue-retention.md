@@ -1,6 +1,6 @@
 # Net Revenue Retention
 
-One of the interesting concepts, when running a SAAS, is Net Revenue Retention. 
+One of the interesting concepts, when running a [saas](https://docsalot.dev?utm_source=blog-nrr), is Net Revenue Retention. 
 
 Its the precentage of revenue you are retaining each month. This is the revenue retention from existing customers, not from newly added customers. 
 
@@ -18,9 +18,9 @@ So its always
 
 Net Revenue Retention = (starting MRR + Expansion - Contraction - Churn)/ StartingMRR *100
 
-Expansion  = Additional revenue from existing customers.
-Contraction = Revenue lost through downgrades.
-Churn =  Revenue lost through cancellations.
+- Expansion  = Additional revenue from existing customers.
+- Contraction = Revenue lost through downgrades.
+- Churn =  Revenue lost through cancellations.
 
 Note: all of this is from the same customers. 
 
