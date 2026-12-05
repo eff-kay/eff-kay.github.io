@@ -6,7 +6,6 @@ I am making my way through them, as I try to understand buisness metrics a bit m
 
 A simple way to visualize a SaaS business is to treat it like a funnel.
 
-![SaaS funnel from visitors to trials and paying customers, then onboarding, retention, expansion and referrals.](blogs/saas-funnel-complete.png)
 
 You can identify a bottleneck in your business by seeing where people stop moving to the next step.
 
