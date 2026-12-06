@@ -17,8 +17,8 @@ More importantly how much should you spend?, especially as a bootstrapped founde
 CAC = Cost of customer acquisition. The cost we are trying to calculate in this essay. 
 LTV = Lifetime value. The total amount of revenue you expect to collect from a customer over their entire stay with your product. 
 
-## CAC<LTV (never)
-CAC can never be less than LTV, especially for bootstrapped founders. No matter what VC-backed counterparts are doing. You cannot spend more money to acquire customers, who will generate less money. 
+## CAC>LTV (never)
+CAC can never be greater than LTV, especially for bootstrapped founders. No matter what VC-backed counterparts are doing. You cannot spend more money to acquire customers, who will generate less money.
 
 ## CAC=LTV (no)
 Also, CAC cannot be equal to LTV. Because, you are just getting back the money you spent, not considering the cost required to serve that acquired customer over their life. And, not generating a profit to run more acquisition experiments.
