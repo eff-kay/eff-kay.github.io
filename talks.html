@@ -13,11 +13,6 @@
         href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500&display=swap"
         rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <style>
-    .talk-materials summary { cursor: pointer; color: #555; width: fit-content; }
-    .talk-materials { margin: .15em 0 .5em; }
-    .talk-preview img { display: block; max-width: 100%; width: 24em; height: auto; }
-  </style>
 </head>
 <body><main id="content" class="main">
         <div id="header">
@@ -54,88 +49,10 @@
   <h3>Talks</h3>
   <p class="partopmargin">Technical talks, visual explanations, and the notes behind them.</p>
   <ul class="projectlist">
-    <li>
-      <a href="talks/mcp/combined/">From ordinary APIs to MCP—and into AI applications</a>
-      <details class="talk-materials">
-        <summary>Notes and materials</summary>
-        <p>MCP · COMBINED PREVIEW · 33 SLIDES</p>
-        <p>Start with our browser chatbot calling OpenAI’s API, then switch its backend to Claude’s API and derive a reusable store MCP interface. Continue with the shopping journey and distribution in ChatGPT/Claude consumer apps, package contents, ecosystem routes and review gotchas.</p>
-        <p>Expanded preview with six sections, first-person notes, code and JSON visuals, plus clear publication steps, approval planning and a closing scope slide on auth and observability.</p>
-        <ul>
-          <li><a href="talks/mcp/combined/#combined-19">Jump to the imported material</a></li>
-          <li><a href="talks/mcp/combined/speaker-notes.md">First-person speaker notes</a></li>
-          <li><a href="talks/mcp/combined/outline.md">Full outline</a></li>
-          <li><a href="talks/mcp/combined/publication-guide.html">Publication guide and approval timing</a></li>
-          <li><a href="talks/mcp/submission-showcase/">Sample submission packages and differences</a></li>
-          <li><a href="talks/mcp/combined/index.html" download="mcp-combined-preview.html">Download HTML</a></li>
-        </ul>
-        <a class="talk-preview" href="talks/mcp/combined/#combined-32" aria-label="Preview the combined deck’s auth and observability scope slide"><img src="talks/mcp/combined/preview.png" alt="What we have not covered: production authentication, authorization and observability" width="1280" height="720" loading="lazy"></a>
-      </details>
-    </li>
-    <li>
-      <a href="talks/mcp/api-first/">Deriving MCP: build Maya’s assistant with APIs first</a>
-      <details class="talk-materials">
-        <summary>Notes and materials</summary>
-        <p>MCP · API-FIRST EXPERIMENT · 20 SLIDES</p>
-        <p>Maya asks her AI to buy a backpack. Start with four ordinary service APIs, connect ChatGPT, then work through identity, consent, cancellation and results. Add other AI applications and extract the shared protocol from the repeated integration work.</p>
-        <p>Three acts: expose the APIs, make the AI work, extract the protocol. A separate architecture experiment with original diagrams and first-person notes.</p>
-        <ul>
-          <li><a href="talks/mcp/api-first/speaker-notes.md">First-person speaker notes</a></li>
-          <li><a href="talks/mcp/api-first/design-notebook.md">Design notebook</a></li>
-          <li><a href="https://github.com/eff-kay/atlas-mcp-python-tutorials/tree/main/store/codex-demo">Run the store in Codex</a></li>
-          <li><a href="talks/mcp/api-first/index.html" download="mcp-api-first.html">Download HTML</a></li>
-          <li><a href="talks/mcp/final-version-1/">Preserved final version 1</a></li>
-        </ul>
-        <a class="talk-preview" href="talks/mcp/api-first/" aria-label="Open the API-first MCP experiment"><img src="talks/mcp/api-first/preview.png" alt="Maya asks her AI for a blue carry-on backpack under $100 delivered by Friday" width="1280" height="720" loading="lazy"></a>
-      </details>
-    </li>
-    <li>
-      <a href="talks/mcp/final-version-1/">Final version 1: a store’s MCP</a>
-      <details class="talk-materials">
-        <summary>Notes and materials</summary>
-        <p>MCP · FIRST PRINCIPLES · 15-MINUTE TALK</p>
-        <p>One shopper asks for a blue carry-on backpack under $100 that arrives by Friday. Follow one store’s catalog, address/distance service and delivery provider, then place and cancel an order. Discover why MCP helps and how the store can reach customers in ChatGPT and Claude.</p>
-        <p>Three minutes to motivate the problem, three major points with three subpoints each, and three minutes to conclude. Twenty slides: fifteen main-content slides, plus the presenter introduction, Q&amp;A and three supporting slides on tools, packaging and distribution.</p>
-        <ul>
-          <li><a href="talks/mcp/buyer/speaker-notes.md">First-person speaker notes</a></li>
-          <li><a href="talks/mcp/buyer/submission-playbook.md">Submission checklist</a></li>
-          <li><a href="talks/mcp/buyer/packages/">Package examples</a></li>
-          <li><a href="https://github.com/eff-kay/atlas-mcp-python-tutorials/tree/main/store">Python store tutorials</a></li>
-          <li><a href="talks/mcp/buyer/index.html" download="mcp-buyer-final.html">Download HTML</a></li>
-        </ul>
-        <a class="talk-preview" href="talks/mcp/buyer/" aria-label="Open the final buyer-assistant deck"><img src="talks/mcp/buyer/preview.png" alt="Buyer assistant request with product, budget and deadline constraints, and bottom talk progress" width="1280" height="720" loading="lazy"></a>
-      </details>
-    </li>
-    <li>
-      <a href="talks/mcp/">One MCP server, from demo to distribution</a>
-      <details class="talk-materials">
-        <summary>Notes and materials</summary>
-        <p>MCP · WALKTHROUGH · 49 SLIDES · WORKING DRAFT</p>
-        <p>Follow Atlas Docs, a hypothetical product, from one hard-coded local tool to a hosted service with private access, safe publishing, observability, durable jobs, and distribution in ChatGPT and Claude.</p>
-        <p>Each new capability solves a problem encountered by the same developer. A persistent progression ribbon connects the architecture as it grows.</p>
-        <p>Build along with 14 runnable Python tutorials, one concept per folder: tools, retrieval, HTTP, OAuth, tenant isolation, safe writes, observability, durable jobs, and review evidence.</p>
-        <ul>
-          <li><a href="https://github.com/eff-kay/atlas-mcp-python-tutorials">Python tutorials →</a></li>
-          <li><a href="talks/mcp/atlas-notes.md">Speaker notes</a></li>
-          <li><a href="talks/mcp/index.html" download="atlas-mcp-talk.html">Download HTML</a></li>
-        </ul>
-        <a class="talk-preview" href="talks/mcp/" aria-label="Open the Atlas Docs slide deck"><img src="talks/mcp/atlas-preview.jpg" alt="Preview of the Atlas Docs walkthrough: local server, retrieval, access, publishing, jobs, and distribution" width="1440" height="1080" loading="lazy"></a>
-      </details>
-    </li>
-    <li>
-      <a href="talks/mcp/field-guide.html">Your MCP server works. Now ship it.</a>
-      <details class="talk-materials">
-        <summary>Notes and materials</summary>
-        <p>MCP · VISUAL FIELD GUIDE · 68 SLIDES · WORKING DRAFT</p>
-        <p>The broader technical guide to tool contracts, authorization, governance, observability, async execution, and ecosystem submission. This earlier version is preserved alongside the walkthrough.</p>
-        <ul>
-          <li><a href="talks/mcp/field-guide-notes.md">Speaker notes</a></li>
-          <li><a href="talks/mcp/field-guide.html" download="mcp-field-guide.html">Download HTML</a></li>
-        </ul>
-        <a class="talk-preview" href="talks/mcp/field-guide.html" aria-label="Open the MCP visual field guide"><img src="talks/mcp/field-guide-preview.jpg" alt="Preview of MCP architecture diagrams, policy boundaries, failure handling, and release workflows" width="1440" height="1080" loading="lazy"></a>
-      </details>
-    </li>
+    <li><a href="talks/ordinary-apis-to-mcp.html">From ordinary APIs to MCP—and into AI applications</a></li>
+    <li><a href="talks/deriving-mcp.html">Deriving MCP: build Maya’s assistant with APIs first</a></li>
+    <li><a href="talks/store-mcp.html">Final version 1: a store’s MCP</a></li>
+    <li><a href="talks/mcp-demo-to-distribution.html">One MCP server, from demo to distribution</a></li>
+    <li><a href="talks/mcp-field-guide.html">Your MCP server works. Now ship it.</a></li>
   </ul>
-  <p>In all decks: arrow keys navigate, N opens notes, O opens the overview, and F enters fullscreen. Each HTML download includes its visuals and notes and works offline.</p>
-  <footer class="talk-footer">Updated November 3, 2026. The examples are hypothetical; platform requirements can change. Earlier technical editions are preserved below the final talk.</footer>
 </main></body></html>
