@@ -1,15 +1,15 @@
-# Annual Plans help
+# Annual plans help
 
-I listened to Jason Cohens talk about desiningn and ideal boostrapped business, and coudln't understand his case for the annual plans. So, I read his blog when made the point more clear. Following is a concrete example which helped me understand it. 
+I listened to Jason Cohen's talk on [designing the ideal bootstrapped business](https://www.youtube.com/watch?v=otbnC2zE2rw) and couldn't understand his case for annual plans. So I read [his article on annual prepayment](https://longform.asmartbear.com/annual-prepay/). Here's the example that helped me understand it.
 
-Assume it costs you 60 dollars to acquire one customer. That customer pays you 10 dollars a month. So you have to wait 6 months, in an ideal world to recover your 60 dollars. 
+Assume it costs you $60 to acquire one customer. That customer pays you $10 a month. If it cost nothing to serve them, you'd recover your $60 in six monthly payments.
 
-However, there is usually some service and delivery involved, lets say in this case its 3 dollars. So you have to wait around 9 months (60/7) to recover the 60 dollars. That you can use for another acquisition experiment. 
+But let's say it costs $3 a month to serve that customer. That leaves you with $7 from each payment. It takes nine monthly payments to recover the $60 you can then spend on another acquisition experiment.
 
-On the other hand, if you charge 100 dollars, giving users a 2 month discount. If you subtract the 12*3=36 service cost for the year for that user, you are still left with 64. This money you can use now to acquire another customer. 
+Now suppose you charge $100 upfront for a year, giving the customer two months free. Set aside $36 to serve them for the year ($3 a month for 12 months). You're left with $64. That's enough to spend $60 acquiring your next customer today instead of waiting nine months.
 
-With this you can repeat the cycle. 
+If the next customer takes the same deal and acquisition costs stay the same, you can repeat the cycle.
 
-Ofcourse, these are hypothetical numbers and there is a number in which the annual stop making sense. 
+What if you give the customer three months free instead? You collect $90 upfront. After setting aside the same $36, you're left with $54. That still helps, but you're $6 short of funding the next acquisition.
 
-For example if we give, 3 months discount. Then you are left with 90 dollars. You will have to put aside 36 for the service cost. So you are left with 54, not 60 dollars. Its still better than 0, but you can see how the system works at certain numbers.
+With these numbers, the cutoff is $96: $36 to serve this customer and $60 to acquire the next one. Below $96, an annual plan still brings cash in sooner. It just doesn't pay for the next customer on its own.
