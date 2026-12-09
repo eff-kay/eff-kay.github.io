@@ -13,3 +13,5 @@ If the next customer takes the same deal and acquisition costs stay the same, yo
 What if you give the customer three months free instead? You collect $90 upfront. After setting aside the same $36, you're left with $54. That still helps, but you're $6 short of funding the next acquisition.
 
 With these numbers, the cutoff is $96: $36 to serve this customer and $60 to acquire the next one. Below $96, an annual plan still brings cash in sooner. It just doesn't pay for the next customer on its own.
+
+*This is Essay 8 of 31. I’m writing something every day this December.*
