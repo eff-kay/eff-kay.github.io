@@ -13,8 +13,9 @@ Start with these four pieces from [Quarter-Mile](https://www.quarter--mile.com/)
 - [Being Impressive](https://www.quarter--mile.com/Being-Impressive)
 - [Change Your Life in 30 Days](https://www.quarter--mile.com/Change-Your-Life-In-30-Days)
 
-## Other places I return to
+## Other places I frequent now-a-days
 
 - [Jason Cohen’s essays](https://longform.asmartbear.com/)
 - [Paul Graham’s essays](https://paulgraham.com/articles.html)
-- [Cal Newport’s blog](https://calnewport.com/blog/). I’m here for his older writing on productivity and study hacks, not his newer anti-AI direction.
+- [Cal Newport’s blog](https://calnewport.com/blog/). Mostly his older writing on productivity and study hacks, not his newer anti-AI direction.
+- [Tim Ferriss](https://tim.blog/new-start-here/)
