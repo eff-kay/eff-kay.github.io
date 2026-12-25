@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How much of a style guide fits in a font? - Faizan Khan</title>
+    <link rel="icon" href="../favicon.png">
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; max-width: 720px; margin: 0 auto; padding: 24px; color: #2d3436; background: #f9f9f9; }
+        h1 { font-size: 2em; line-height: 1.2; margin-bottom: 8px; }
+        .meta { color: #636e72; margin-bottom: 24px; }
+        p { margin: 16px 0; }
+        .definitions { padding-left: 24px; line-height: 1.5; }
+        .definitions li { margin: 4px 0; }
+        a { color: #aa0000; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        a:focus-visible { outline: 2px solid #aa0000; outline-offset: 3px; }
+    pre { overflow:auto; padding:16px; background:#eceff0; line-height:1.5; }
+        blockquote { border-left:3px solid #aa0000; margin:8px 0; padding-left:18px; }
+        h2 { line-height:1.25; margin-top:1.6em; }
+    </style>
+</head>
+<body>
+    <nav aria-label="Blog navigation"><a href="../blog.html">&larr; Back to blog</a></nav>
+    <main>
+        <article>
+            <h1>How much of a style guide fits in a font?</h1>
+            <div class="meta"><time datetime="2026-12-24">December 24, 2026</time> &middot; Faizan Khan</div>
+<p>I built a font that can tell you how we write our company’s name. It also gives these two sentences exactly the same score.</p>
+<blockquote>The client deletes the server.</blockquote>
+<blockquote>The server deletes the client.</blockquote>
+<p>I checked. Both sentences get 36 font units wider when I turn on kerning. If you’re the client, you probably care about the difference.</p>
+<p>This started with <a href="https://x.com/michael_chomsky/status/2135554079753711864">Michael Chomsky’s Slop Sans</a>, which built on an idea from Shuding. What caught my attention was the output of the classifier. You could read it by measuring the width of a line of text.</p>
+<p>At DocsAlot, I wanted to try this with a company’s documentation. A lot of our style guide already exists as examples scattered across hundreds of pages. Could I give someone a font made from those pages and have it carry some of our editorial decisions into whatever editor they happen to use?</p>
+<p>I ended up putting two things in the same TrueType file. One is a statistical model of the docs. The other is a short list of decisions an editor has made. The most useful bug I ran into was a reminder of why I needed both.</p>
+<h2>How to run a dot product by typesetting a word</h2>
+<p>Take the word “docs”. It has three adjacent pairs of letters, “do”, “oc” and “cs”. The <a href="https://github.com/slashml/stylefont/blob/main/DocsAlot.json">weights for the DocsAlot font</a> are −50, −40 and −30 respectively.</p>
+<p>A linear classifier would multiply the count of each pair by its weight and add up the results. For this word every count is one, so the sum is −120.</p>
+<p>A typesetter already knows how to do that addition. Normally a font designer might want to tuck an A a little closer to a V. The font tells the typesetter how much to adjust the distance it advances after drawing the first letter. I used that same mechanism to store a weight for every pair of lowercase English letters in the OpenType glyph positioning table, GPOS.</p>
+<p>Here’s the entire experiment. With Node and HarfBuzz’s hb-shape installed, run these commands.</p>
+<pre><code>git clone https://github.com/slashml/stylefont
+cd stylefont
+node measure.cjs docs</code></pre>
+<p>I get this output.</p>
+<pre><code>do -50
+oc -40
+cs -30
+{ off: 2314, on: 2194, delta: -120, expected: -120 }</code></pre>
+<p>The script asks HarfBuzz to lay out the same word twice, once with kerning disabled and once with it enabled. Subtracting the two widths cancels out the ordinary widths of the glyphs. What’s left is the sum we calculated by hand.</p>
+<h2>What the 676 numbers mean</h2>
+<p>For the sample font, I took 29 pages from DocsAlot and 29 from Backboard. I lowercased each page, split it into runs of a through z, and counted pairs within each word. That gives me 26 × 26 possible features.</p>
+<p>I trained a logistic regression on pair frequencies per hundred pairs. There’s a small wrinkle here. The typesetter adds up raw counts, and the model also has an intercept. How do you get the two to agree?</p>
+<p>Suppose a paragraph has N pairs. Divide the model’s score before the sigmoid by 100 and multiply it by N. For any paragraph with at least one pair, the sign stays the same. Now each occurrence contributes its learned weight plus one hundredth of the intercept. That’s a number I can put in the font.</p>
+<p>I multiply those numbers by 80 and round to integers. Rounding can flip a close call. The <a href="https://stylefont.docsalot.dev/">browser demo</a> measures the difference in width and uses its sign to pick the closer sample. A tie gets reported as “No signal”.</p>
+<p>This also explains the two sentences at the top. Moving whole words around preserves every pair I count. Even a change in subject matter can move the score more than an edit to the prose. I wouldn’t use it to grade a writer.</p>
+<h2>Why the underline needs a separate rule</h2>
+<p>In an early demo, “OpenApi” slipped through without an underline. That raised a question. What about “OpenaPI”? There are 128 ways to capitalize those seven letters. All of them look identical to the paragraph model.</p>
+<p>When you give <a href="https://stylefont.docsalot.dev/">Stylefont</a> a public docs URL, it compares the page with the 58 reference pages for the spacing experiment. For names, I keep the original spelling around. A separate classifier sees words as they appear on the page, along with examples made by flipping the case of individual letters. It uses the token and short sequences of characters to help rank candidate spellings. You review the suggestions before building the font.</p>
+<p>That review matters. A page might use “openapi” in a command and “OpenAPI” in the sentence explaining it. Both can be right. The font has no idea which part of a Markdown file is a shell command.</p>
+<p>Once you choose “OpenAPI”, the compiler writes a rule into the glyph substitution table, GSUB. It skips the preferred spelling and matches either case at each position for the remaining whole-word variants. Each matching glyph gets swapped for a copy with a piece of a wavy underline drawn underneath it.</p>
+<p>The text stays exactly as you typed it. Copy “Github” into another app and you’ll still have “Github”. Switch fonts and the warning goes away. Print the page with the font active and the warning can end up on paper.</p>
+<p>The underlines work offline in editors that support and enable contextual alternates. The browser demo has its own highlighting code, so I also <a href="https://github.com/slashml/stylefont/blob/main/check.cjs">test the generated fonts directly</a> with HarfBuzz.</p>
+<h2>What I’d put in the next font</h2>
+<p>I’d keep the list of names short enough that someone can read it in one sitting. I’d also make it easy to see the sentences each suggestion came from. If “openapi” turns up 80 times in code blocks and twice in prose, I want to know that before I pick a rule.</p>
+<p>The part I like most about a style guide in a font is how little authority it has. It can put a red line under a word. It can’t change a single character of my document.</p>
+</article>
+</main>
+</body>
+</html>
