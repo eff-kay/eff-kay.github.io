@@ -18,6 +18,49 @@
     pre { overflow:auto; padding:16px; background:#eceff0; line-height:1.5; }
         blockquote { border-left:3px solid #aa0000; margin:8px 0; padding-left:18px; }
         h2 { line-height:1.25; margin-top:1.6em; }
+        @font-face {
+            font-family: "Geist Mono";
+            src: url("./GeistMono-Regular.woff2") format("woff2");
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "Geist Mono Highlight";
+            src: url("./GeistMonoHighlight.woff2") format("woff2");
+            font-display: swap;
+        }
+        #geist-demo { margin: 22px 0; scroll-margin-top: 16px; }
+        #geist-demo form { padding: 12px; background: #151517; border-radius: 10px; color: #fafafa; }
+        #geist-demo .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+        #geist-demo label, #geist-demo button {
+            cursor: pointer; border: 0; border-radius: 6px; padding: 8px 10px;
+            font: 500 14px/1.4 system-ui,sans-serif; color: #cacace; background: transparent;
+        }
+        #geist-demo button { margin-left: auto; }
+        #geist-demo label:hover, #geist-demo button:hover { background: #303033; color: white; }
+        #geist-demo label { position: relative; }
+        #geist-demo input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+        #geist-demo label:has(:checked) { background: #fafafa; color: #171719; }
+        #geist-demo label:has(:focus-visible), #geist-demo button:focus-visible,
+        #geist-demo textarea:focus { outline: 2px solid #89b6ff; outline-offset: 2px; }
+        #geist-demo textarea {
+            display: block; box-sizing: border-box; width: 100%; min-height: 5rem; resize: vertical;
+            margin: 12px 0 0; padding: 16px 10px; border: 0; border-radius: 5px;
+            background: #0c0c0d; color: #f5f5f5; caret-color: white;
+            font: 400 clamp(16px, 3vw, 24px)/1.5 "Geist Mono", monospace;
+            font-kerning: none; tab-size: 2;
+        }
+        #geist-demo form:has(#geist-color:checked) textarea {
+            font-family: "Geist Mono Highlight", "Geist Mono", monospace;
+            font-variation-settings: "THME" 1, "DPTH" 100;
+            font-palette: dark;
+        }
+        #geist-demo figcaption { margin-top: 6px; font-size: 14px; color: #53595c; }
+        @media (max-width: 440px) {
+            #geist-demo form { padding: 8px; }
+            #geist-demo label, #geist-demo button { font-size: 12px; padding: 8px 5px; }
+            #geist-demo .controls { gap: 2px; }
+            #geist-demo textarea { padding: 12px 4px; }
+        }
     </style>
 </head>
 <body>
@@ -29,7 +72,17 @@
 <p>When you change the font in your code editor, you expect a few things to look different. Maybe you can finally tell a lowercase l from the number 1. Maybe the two characters in an arrow have joined up. You’d be a little surprised if changing the font also turned on syntax highlighting.</p>
 <p>That’s what <a href="https://x.com/shuding/status/2135014212271550877">Shu built with Geist Mono Highlight</a>. He took Geist Mono, a monospaced typeface for writing code, and made a version that can pick out keywords, strings and comments as you type. You can try it in <a href="https://geist-mono-highlight.vercel.app/">an ordinary text box on his site</a>. There’s a switch above the code. One setting gives you plain text. The other gives you syntax highlighting. The switch changes the font.</p>
 <p>To appreciate how odd that is, it helps to look at a job your editor does hundreds of times a day.</p>
-<pre><code>return "return"; // return</code></pre>
+<figure id="geist-demo">
+    <form aria-label="Compare fonts">
+        <div class="controls" role="group" aria-label="Font">
+            <label><input type="radio" name="font" value="plain">Geist Mono</label>
+            <label><input type="radio" name="font" value="highlight" id="geist-color" checked>Geist Mono Highlight</label>
+            <button type="reset">Reset</button>
+        </div>
+        <textarea rows="2" aria-label="Edit JavaScript" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off">return "return"; // return</textarea>
+    </form>
+    <figcaption>Edit the code or switch fonts. <a href="https://geist-mono-highlight.vercel.app/">Geist Mono Highlight by Shu Ding</a></figcaption>
+</figure>
 <p>The first “return” tells JavaScript to give a value back to the caller. The second is the value it gives back, a string containing six letters. The third is a fairly useless comment.</p>
 <p>An editor usually has some knowledge of the language you’re writing in. It can recognize an opening quote, keep track of where the string ends and treat everything after the two slashes as a comment. Your color theme then decides what each of those things should look like. You can change your programming font a dozen times and the editor will keep making the same decisions about those three words.</p>
 <p>Shu put enough of that decision-making into the font itself that you can get three colors in a plain HTML textarea. That last detail is what got me.</p>
