@@ -1,36 +1,32 @@
 # How much of a style guide fits in a font?
 
-I deleted two spaces from a line of JavaScript and the last word changed color.
+When you change the font in your code editor, you expect a few things to look different. Maybe you can finally tell a lowercase l from the number 1. Maybe the two characters in an arrow have joined up. You’d be a little surprised if changing the font also turned on syntax highlighting.
+
+That’s what [Shu built with Geist Mono Highlight](https://x.com/shuding/status/2135014212271550877). He took Geist Mono, a monospaced typeface for writing code, and made a version that can pick out keywords, strings and comments as you type. You can try it in [an ordinary text box on his site](https://geist-mono-highlight.vercel.app/). There’s a switch above the code. One setting gives you plain text. The other gives you syntax highlighting. The switch changes the font.
+
+To appreciate how odd that is, it helps to look at a job your editor does hundreds of times a day.
 
 ```
 return "return"; // return
 ```
 
-I was playing with [Geist Mono Highlight](https://geist-mono-highlight.vercel.app/), an experimental font [Shu shared on X](https://x.com/shuding/status/2135014212271550877). The first “return” was pink. The second was green. The third should have been gray, since it was in a comment.
+The first “return” tells JavaScript to give a value back to the caller. The second is the value it gives back, a string containing six letters. The third is a fairly useless comment.
 
-On my screen, the last word wrapped onto the next line. It was pink.
+An editor usually has some knowledge of the language you’re writing in. It can recognize an opening quote, keep track of where the string ends and treat everything after the two slashes as a comment. Your color theme then decides what each of those things should look like. You can change your programming font a dozen times and the editor will keep making the same decisions about those three words.
 
-I took out the spaces on either side of the two slashes.
+Shu put enough of that decision-making into the font itself that you can get three colors in a plain HTML textarea. That last detail is what got me.
 
-```
-return "return";//return
-```
+## Why a textarea is such a good demo
 
-Now the slashes and the last word fit together on the same line. The word turned gray.
+On a regular web page you can wrap a word in a span and give it a color. Try putting a span in a textarea and you’ll be editing the angle brackets along with the rest of your text.
 
-I liked this bug almost as much as the demo. It gave away where the syntax highlighter was running.
+One workaround is to keep two copies of the text. You type in a transparent textarea while a second layer underneath shows the highlighted code. Then you get to spend your afternoon figuring out why the cursor is three pixels to the left of the letter you’re editing.
 
-## How do you color half a textarea?
+Shu’s version takes advantage of a decision the browser has to make even when it’s drawing plain text. Which shape should it draw for each character?
 
-A textarea gives you a string. If you want three occurrences of the same word to appear in three different colors, where do you put the markup?
+Those shapes are called glyphs. OpenType lets a font supply several glyphs for the same character and rules for choosing one based on its neighbors. You’ve probably seen a font join an f and an i into a ligature. A color font gives you another possibility. You can draw the same letter r in exactly the same place, but in pink, green or gray.
 
-One way to do it is to keep two copies of the text. You let the user type in a transparent textarea and draw a highlighted copy underneath. Then you get to spend your afternoon figuring out why the cursor is three pixels to the left of the letter you’re editing.
-
-Shu’s demo lets you switch between Geist Mono and Geist Mono Highlight. Try it with the cursor in the middle of a word. The colors come and go. You’re still editing the same plain text in the same textarea.
-
-The browser has to turn characters into drawings before it can put anything on the screen. Those drawings are called glyphs. A font can give the browser several glyphs for the same character and instructions for choosing one based on its neighbors. You’ve probably seen a font join an f and an i into a ligature.
-
-Now imagine that several versions of the letter r have exactly the same outline and width. One is pink, one is green and one is gray. If you can work out what role the word plays while the browser is choosing glyphs, you have a syntax highlighter.
+That leaves the interesting part. How does a font know it’s inside a string?
 
 ## Where the colors come from
 
@@ -40,13 +36,27 @@ In Geist Mono Highlight, Shu put a compressed version of that model into Geist M
 
 There’s a nice detail in [the playground](https://geist-mono-highlight.vercel.app/#playground). Turn the theme off and push syntax depth up to 100. The keywords get heavier and the comments get lighter. The letters stay put. The same predictions that drive the six color themes can drive the weight of the type.
 
-That also explains my disappearing comment. While you edit, the browser can hand the font one visible line at a time. If the slashes are in the previous chunk, the font has lost a rather important clue. Shu’s read-only preview uses JavaScript to arrange the text so the font can see across lines. The font still picks the colors.
+## The two spaces
 
-The bit I kept coming back to was that a prediction could be a drawing. An editor that knows how to display the font already knows how to show you the result.
+I tried the line with the three returns in Shu’s demo. The first word came out pink and the second green. The last one was pink again.
+
+On my screen, the text box was just wide enough to fit the two slashes at the end of the first line. The last “return” wrapped onto the next one. So I deleted the spaces on either side of the slashes.
+
+```
+return "return";//return
+```
+
+The last word hopped back up next to the slashes and turned gray.
+
+As far as JavaScript was concerned, I’d changed absolutely nothing. As far as the font was concerned, I’d just supplied the missing evidence that the word was in a comment.
+
+While you edit, the browser can hand the font one visible line at a time. Shu’s read-only preview uses JavaScript to arrange the text so the font can see across lines. The font still picks the colors.
+
+I found myself wondering what else you could teach a font to notice. Code has a convenient set of conventions about what words mean and how to display them. A team writing documentation has conventions too, although you sometimes have to read quite a few pages to figure out what they are.
 
 ## What if each project had its own font?
 
-At DocsAlot we spend a lot of time working with other people’s documentation. Give me a few pages from a project and I can usually pick up conventions nobody thought to put in a style guide. Which words get abbreviated? Is that the name of a product or the name of a command? How does the team write its own name?
+At DocsAlot we spend a lot of time working with other people’s documentation. Which words get abbreviated? Is that the name of a product or the name of a command? How does the team write its own name?
 
 I wanted to try a fairly specific version of Shu’s idea. Could I send a new contributor a font made from our docs, have them select it in their editor, and get a useful review comment before they’d even saved the file?
 
@@ -109,16 +119,16 @@ I tried two more sentences.
 
 Both got 36 font units wider. Moving entire words around preserves every letter pair the model counts. If you’re the client, you probably care about the difference.
 
-## The next rule I’d like to write
+Just to be sure, I tried “deletes client the server the”.
 
-Here’s a line I’d use as a test for the next version.
+Still 36.
 
-> Save your OpenApi spec as openapi.yaml.
+Then I added an s.
 
-I want a wave under the first occurrence and a quiet life for the second. I ran that sentence through HarfBuzz with DocsAlot.ttf. It flagged both. The period looks like a perfectly reasonable place for a word to end.
+> The client deletes the servers.
 
-I’d start by keeping the examples that led to each rule. When someone approves “OpenAPI”, show them a few matches from prose, filenames and code blocks. Let them approve an exception for “openapi.yaml”. Then compile that longer exception ahead of the general rule and test the resulting font against the original examples.
+43.
 
-There’s a limit to how far I’d take this. A font can see the letters in a filename if the editor gives them to it together. Knowing that a paragraph belongs to a fenced code block three lines up is a job I’d leave to the editor.
+I looked up “rs” in the kerning table. Sure enough, +7.
 
-That’s why I keep thinking about those two spaces in Shu’s demo. Before I put another rule in a font, I’d like to know the smallest piece of text a person needs to see to make the same decision. Then I’d check whether the font gets to see it too.
+I opened Shu’s demo to see a font color some JavaScript. Somehow I’d ended up pluralizing nouns to check a typesetter’s arithmetic.
