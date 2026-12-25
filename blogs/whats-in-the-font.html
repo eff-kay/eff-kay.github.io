@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I trained a tiny classifier and put it inside a font - Faizan Khan</title>
+    
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; max-width: 720px; margin: 0 auto; padding: 24px; color: #2d3436; background: #f9f9f9; }
+        h1 { font-size: 2em; line-height: 1.2; margin-bottom: 8px; }
+        .meta { color: #636e72; margin-bottom: 24px; }
+        p { margin: 16px 0; }
+        .definitions { padding-left: 24px; line-height: 1.5; }
+        .definitions li { margin: 4px 0; }
+        a { color: #aa0000; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        a:focus-visible { outline: 2px solid #aa0000; outline-offset: 3px; }
+    pre { overflow:auto; padding:16px; background:#eceff0; line-height:1.5; }
+        blockquote { border-left:3px solid #aa0000; margin:8px 0; padding-left:18px; }
+        h2 { line-height:1.25; margin-top:1.6em; }
+        @font-face {
+            font-family: "Geist Mono";
+            src: url("./GeistMono-Regular.woff2") format("woff2");
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "Geist Mono Highlight";
+            src: url("./GeistMonoHighlight.woff2") format("woff2");
+            font-display: swap;
+        }
+        #geist-demo { margin: 22px 0; scroll-margin-top: 16px; }
+        #geist-demo form { padding: 12px; background: #151517; border-radius: 10px; color: #fafafa; }
+        #geist-demo .controls { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+        #geist-demo label, #geist-demo button {
+            cursor: pointer; border: 0; border-radius: 6px; padding: 8px 10px;
+            font: 500 14px/1.4 system-ui,sans-serif; color: #cacace; background: transparent;
+        }
+        #geist-demo button { margin-left: auto; }
+        #geist-demo label:hover, #geist-demo button:hover { background: #303033; color: white; }
+        #geist-demo label { position: relative; }
+        #geist-demo input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+        #geist-demo label:has(:checked) { background: #fafafa; color: #171719; }
+        #geist-demo label:has(:focus-visible), #geist-demo button:focus-visible,
+        #geist-demo textarea:focus { outline: 2px solid #89b6ff; outline-offset: 2px; }
+        #geist-demo textarea {
+            display: block; box-sizing: border-box; width: 100%; min-height: 5rem; resize: vertical;
+            margin: 12px 0 0; padding: 16px 10px; border: 0; border-radius: 5px;
+            background: #0c0c0d; color: #f5f5f5; caret-color: white;
+            font: 400 clamp(16px, 3vw, 24px)/1.5 "Geist Mono", monospace;
+            font-kerning: none; tab-size: 2;
+        }
+        #geist-demo form:has(#geist-color:checked) textarea {
+            font-family: "Geist Mono Highlight", "Geist Mono", monospace;
+            font-variation-settings: "THME" 1, "DPTH" 100;
+            font-palette: dark;
+        }
+        #geist-demo figcaption { margin-top: 6px; font-size: 14px; color: #53595c; }
+        @media (max-width: 440px) {
+            #geist-demo form { padding: 8px; }
+            #geist-demo label, #geist-demo button { font-size: 12px; padding: 8px 5px; }
+            #geist-demo .controls { gap: 2px; }
+            #geist-demo textarea { padding: 12px 4px; }
+        }
+    @font-face{font-family:Docs;src:url("./DocsAlot.ttf") format("truetype");font-display:swap}
+figure.viz{margin:24px 0;scroll-margin-top:16px}
+.viz section{border:1px solid #d8dcdf;border-radius:12px;background:white;overflow:hidden}
+.viz figcaption{color:#53595c;font-size:14px;margin-top:7px}
+.viz button,.viz label{font:500 14px system-ui;cursor:pointer;padding:9px 12px;border:1px solid #d4d8de;background:white;border-radius:7px;color:#29333e}
+.viz button:hover{background:#f3f6fa}
+.viz :focus-visible{outline:3px solid #3779ce;outline-offset:2px}
+.viz button[aria-pressed=true]{color:white;background:#244fba;border-color:#244fba}
+#glyphs section{background:#101013;color:#fff;border-color:#101013}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:22px 8px 18px}
+.roles div+div{border-left:1px solid #34343b}
+.roles span{font:clamp(70px,12vw,108px)/1 "Geist Mono",monospace;display:block;margin:-10px auto 12px}
+.roles small{font:14px system-ui}
+.roles div:nth-child(1),.kw{color:#ed7bab}
+.roles div:nth-child(2),.st{color:#8acc95}
+.roles div:nth-child(3),.co{color:#b8b8bc}
+.roles code{display:block;font:clamp(11px,2.7vw,16px) "Geist Mono",monospace;margin-top:10px}
+#glyphs section:has(:checked) .roles div{color:white}
+#glyphs label{display:flex;align-items:center;justify-content:center;gap:6px;color:#e1e1e4;background:#19191d;border:0;border-radius:0;padding:13px}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;background:#f2f4f7}
+.tools strong{font-size:14px;margin-right:auto}
+#lint textarea{font:clamp(21px,4vw,29px)/1.65 Docs,sans-serif;box-sizing:border-box;display:block;padding:15px 18px;width:100%;resize:vertical;border:none;min-height:140px;font-feature-settings:"calt" 1;font-kerning:none;color:#17171a;background:white}
+#lint textarea:focus{outline-offset:-3px}
+#lint button[type=button]{color:#244fba}
+#pairs .pairs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;padding:16px 8px 4px}
+#pairs button{font:15px "Geist Mono",monospace}
+#pairs svg{display:block;width:100%;height:auto;max-width:550px;margin:auto}
+#pairs text{font:500 16px system-ui;fill:#495466}
+#pairs .letters{font:100px Docs;fill:#303946;font-kerning:none}
+#pairs .selected{fill:#234fc0}
+#pairs output{background:#edf2ff;color:#173b90;display:block;text-align:center;padding:13px 4px;font:clamp(13px,3vw,17px) "Geist Mono",monospace}
+@media(max-width:500px){body{padding:16px}.tools strong{width:100%}.roles small{font-size:12px}#pairs button{font-size:13px;padding:8px}.viz button{font-size:13px;padding:9px}}
+@font-face{font-family:WorkPlain;src:url("./WorkSans-Regular.ttf") format("truetype");font-display:swap}
+#lint-face{font:500 14px system-ui;margin-right:auto;padding:9px;border:1px solid #c7ccd4;border-radius:7px;color:#172744;background:white;max-width:100%}
+#lint form:has(option[value="normal"]:checked) textarea{font-family:WorkPlain,sans-serif;font-feature-settings:"calt" 0}
+.casekeys,.key{display:flex;justify-content:center;gap:6px;margin:18px auto}
+.casekeys button{font:clamp(18px,4vw,28px) "Geist Mono",monospace;width:11%;max-width:46px;padding:6px 0}
+.casegrid{display:grid;grid-template-columns:repeat(16,1fr);width:88%;max-width:400px;margin:auto;gap:5px}
+.casegrid span,.key span:before{border-radius:3px;background:#f0a6a0;aspect-ratio:1}
+.casegrid .preferred,.key span:first-child:before{background:#14755b}
+.casegrid .current{outline:2px solid #171719;outline-offset:1px}
+.key{font:14px system-ui;gap:18px}
+.key span:before{content:"";display:inline-block;width:11px;margin-right:6px}
+#variants output{display:block;background:#f2f4f7;font:18px "Geist Mono",monospace;text-align:center;padding:13px}
+.tldr{border-left:3px solid #aa0000;padding-left:18px;margin:24px 0;color:#383c40}.tldr strong{margin-right:.45em}
+</style>
+    <link rel="canonical" href="https://eff-kay.github.io/blogs/whats-in-the-font">
+</head>
+<body>
+    <nav aria-label="Blog navigation"><a href="https://eff-kay.github.io/blog.html">&larr; Back to blog</a></nav>
+    <main>
+        <article>
+            <h1>I trained a tiny classifier and put it inside a font</h1>
+            <div class="meta"><time datetime="2026-12-24">December 24, 2026</time> &middot; Faizan Khan</div>
+
+<p class="tldr"><strong>TL;DR</strong> I trained a tiny classifier model based on our docs’ style conventions, and embedded it in a font. I  also built <a href="https://stylefont.docsalot.dev/">Stylefont</a>, so anyone can turn their own docs and style guide into a font as well. That font will flag style inconsistencies as they type.</p>
+<p>When you change the font in your code editor (if you still write code by hand), you expect a few things to look different. Like the font might have similar capital I and the number 1. But you’d be a little surprised if changing the font also turned on syntax highlighting with it.</p>
+<p>That’s what <a href="https://x.com/shuding/status/2135014212271550877">Shu built with Geist Mono Highlight</a>. He took Geist Mono, a monospaced typeface for writing code, and made a version that can pick out keywords, strings and comments as you type. You can try playing with it below.</p>
+<figure id="geist-demo">
+    <form aria-label="Compare fonts">
+        <div class="controls" role="group" aria-label="Font">
+            <label><input type="radio" name="font" value="plain">Geist Mono</label>
+            <label><input type="radio" name="font" value="highlight" id="geist-color" checked>Geist Mono Highlight</label>
+            <button type="reset">Reset</button>
+        </div>
+        <textarea rows="2" aria-label="Edit JavaScript" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off">return "return"; // return</textarea>
+    </form>
+    <figcaption>Change the font to see what happens. <a href="https://geist-mono-highlight.vercel.app/">Geist Mono Highlight by Shu Ding</a></figcaption>
+</figure>
+<p>To appreciate how odd that is, it helps to look at a job your editor does hundreds of times a day.</p>
+<p>An editor usually has some knowledge of the language you’re writing in. It can recognize an opening quote, keep track of where the string ends and treat everything after the two slashes as a comment. Your color theme then decides what each of those things should look like. You can change your programming font a dozen times and the editor will keep making the same decisions about those three words.</p>
+<p>Shu put enough of that decision-making into the font itself that you can get three colors in a plain HTML textarea.</p>
+<h2>Problem with syntax highlighting in simple text</h2>
+<p>Most browsers make certain decisions when drawing plain text on the canvas.  It has to decide for every characters, what shape to show.</p>
+<p>Those shapes are called glyphs. <a href="https://learn.microsoft.com/en-us/typography/opentype/spec/gsub">OpenType</a> lets a font supply several glyphs for the same character and rules for choosing one based on its neighbours. You’ve probably seen a font join an f and an i into a ligature. A colour font gives you another possibility. You can draw the same letter r in exactly the same place, but in pink, green or gray.</p>
+<figure class="viz" id="glyphs"><section aria-label="One letter in three contexts">
+<div class="roles"><div><span>r</span><small>Keyword</small><code>return</code></div><div><span>r</span><small>String</small><code>"return"</code></div><div><span>r</span><small>Comment</small><code>// return</code></div></div>
+<label><input type="checkbox"> Hide the colors</label></section>
+<figcaption>Same letter, same shape. Hide the colors to compare the three r’s.</figcaption></figure>
+
+<h2>How do we decide which color to use</h2>
+<p>Shu had already built <a href="https://gpu-lexer.vercel.app/">GPU Lexer</a>. It splits source code into words, whitespace, line breaks and symbols. A small model uses nearby text and context from the file to assign labels such as keyword, string, comment and function. You can give it a piece of code without first telling it which programming language you’re using.</p>
+<p>In Geist Mono Highlight, Shu put a compressed version of that model into Geist Mono. The font groups characters into words and looks in both directions for clues to their roles. The browser’s OpenType engine does this work on the CPU as its rendering every character.</p>
+<h2>Can we push this concept to linting</h2>
+<p>I found myself wondering what else you could teach a font to notice. Code has a convenient set of conventions about what words mean and how to display them. A team writing documentation has conventions too, although you sometimes have to read quite a few pages to figure out what they are.</p>
+<h2>What if each project had its own font?</h2>
+<p>At <a href="https://docs.docsalot.dev/">DocsAlot</a> we spend a lot of time working with other people’s documentation. Every team has their own styling guides. For example their name or brand, use of abbreviations, or even just basic checks like using proper capitalization for famous brands.</p>
+<p>I wanted to see if I send a new contributor a font made from our docs, have them select it in their editor, and get a useful highlighting before they’d even saved the file?</p>
+<p>The end result is, <a href="https://stylefont.docsalot.dev/">Stylefont</a>. Here’s a sentence you can test with the <a href="https://github.com/slashml/stylefont/blob/main/DocsAlot.ttf">DocsAlot font</a>.</p>
+<figure id="lint" class="viz"><section><form>
+<div class="tools"><select aria-label="Font" id="lint-face"><option value="style" selected>Stylefont (DocsAlot)</option><option value="normal">Normal (Work Sans)</option></select><button type="button" id="correct">Fix names</button><button type="reset">Reset</button></div>
+<textarea aria-label="Edit the DocsAlot sample" rows="3" spellcheck="false" data-gramm="false" data-gramm_editor="false" autocomplete="off" autocapitalize="off" autocorrect="off">Connect Github to Docsalot, then import your OpenApi spec.</textarea></form></section>
+<figcaption>Change the lowercase h in Github to a capital H. Just that underline disappears. Switch to Normal to hide all the marks without changing a letter.</figcaption></figure>
+<script>
+const input=document.querySelector('#lint textarea');
+const terms=['GitHub','DocsAlot','OpenAPI','AsyncAPI','OAuth','MDX'];
+document.querySelector('#correct').onclick=()=>{
+ for(const term of terms) input.value=input.value.replace(new RegExp('\\b'+term+'\\b','gi'),term);
+ input.focus();
+};
+</script>
+
+<p>The font draws a red wave under “Github”, “Docsalot” and “OpenApi”. Change them to “GitHub”, “DocsAlot” and “OpenAPI” and the waves disappear. The letters you typed are still the ones you get when you copy the sentence.</p>
+<h2>Learning a convention once</h2>
+<p>For a custom font, you give Stylefont a public documentation page or paste a sample. It keeps the original capitalization. Lowercase the input first and “OpenAPI” and “OpenApi” become the same training example.</p>
+<p>The browser trains a small classifier. It takes the spellings it finds on the page as tentative positive examples. It makes negative examples by flipping one letter’s case at a time, skipping variants that also occur on the page. It looks at the whole token and sequences of two and three characters. The score and the frequency of each spelling help rank the suggestions you see.</p>
+<p>Once you approve a certain word say,  “OpenAPI”, the compiler can throw away a lot of work. Seven letters give us 128 capitalization variants. We can describe the 127 we want to flag with two instructions. Leave the exact spelling alone. Otherwise, match the whole word allowing either case at each position.</p>
+<figure class="viz" id="variants"><section>
+<div class="casekeys" aria-label="Toggle each letter’s case">
+<button type="button">O</button><button type="button">p</button><button type="button">e</button><button type="button">n</button><button type="button">A</button><button type="button">P</button><button type="button">I</button>
+</div>
+<div class="casegrid" aria-hidden="true"><span title="openapi" class="flagged"></span><span title="openapI" class="flagged"></span><span title="openaPi" class="flagged"></span><span title="openaPI" class="flagged"></span><span title="openApi" class="flagged"></span><span title="openApI" class="flagged"></span><span title="openAPi" class="flagged"></span><span title="openAPI" class="flagged"></span><span title="opeNapi" class="flagged"></span><span title="opeNapI" class="flagged"></span><span title="opeNaPi" class="flagged"></span><span title="opeNaPI" class="flagged"></span><span title="opeNApi" class="flagged"></span><span title="opeNApI" class="flagged"></span><span title="opeNAPi" class="flagged"></span><span title="opeNAPI" class="flagged"></span><span title="opEnapi" class="flagged"></span><span title="opEnapI" class="flagged"></span><span title="opEnaPi" class="flagged"></span><span title="opEnaPI" class="flagged"></span><span title="opEnApi" class="flagged"></span><span title="opEnApI" class="flagged"></span><span title="opEnAPi" class="flagged"></span><span title="opEnAPI" class="flagged"></span><span title="opENapi" class="flagged"></span><span title="opENapI" class="flagged"></span><span title="opENaPi" class="flagged"></span><span title="opENaPI" class="flagged"></span><span title="opENApi" class="flagged"></span><span title="opENApI" class="flagged"></span><span title="opENAPi" class="flagged"></span><span title="opENAPI" class="flagged"></span><span title="oPenapi" class="flagged"></span><span title="oPenapI" class="flagged"></span><span title="oPenaPi" class="flagged"></span><span title="oPenaPI" class="flagged"></span><span title="oPenApi" class="flagged"></span><span title="oPenApI" class="flagged"></span><span title="oPenAPi" class="flagged"></span><span title="oPenAPI" class="flagged"></span><span title="oPeNapi" class="flagged"></span><span title="oPeNapI" class="flagged"></span><span title="oPeNaPi" class="flagged"></span><span title="oPeNaPI" class="flagged"></span><span title="oPeNApi" class="flagged"></span><span title="oPeNApI" class="flagged"></span><span title="oPeNAPi" class="flagged"></span><span title="oPeNAPI" class="flagged"></span><span title="oPEnapi" class="flagged"></span><span title="oPEnapI" class="flagged"></span><span title="oPEnaPi" class="flagged"></span><span title="oPEnaPI" class="flagged"></span><span title="oPEnApi" class="flagged"></span><span title="oPEnApI" class="flagged"></span><span title="oPEnAPi" class="flagged"></span><span title="oPEnAPI" class="flagged"></span><span title="oPENapi" class="flagged"></span><span title="oPENapI" class="flagged"></span><span title="oPENaPi" class="flagged"></span><span title="oPENaPI" class="flagged"></span><span title="oPENApi" class="flagged"></span><span title="oPENApI" class="flagged"></span><span title="oPENAPi" class="flagged"></span><span title="oPENAPI" class="flagged"></span><span title="Openapi" class="flagged"></span><span title="OpenapI" class="flagged"></span><span title="OpenaPi" class="flagged"></span><span title="OpenaPI" class="flagged"></span><span title="OpenApi" class="flagged"></span><span title="OpenApI" class="flagged"></span><span title="OpenAPi" class="flagged"></span><span title="OpenAPI" class="preferred"></span><span title="OpeNapi" class="flagged"></span><span title="OpeNapI" class="flagged"></span><span title="OpeNaPi" class="flagged"></span><span title="OpeNaPI" class="flagged"></span><span title="OpeNApi" class="flagged"></span><span title="OpeNApI" class="flagged"></span><span title="OpeNAPi" class="flagged"></span><span title="OpeNAPI" class="flagged"></span><span title="OpEnapi" class="flagged"></span><span title="OpEnapI" class="flagged"></span><span title="OpEnaPi" class="flagged"></span><span title="OpEnaPI" class="flagged"></span><span title="OpEnApi" class="flagged"></span><span title="OpEnApI" class="flagged"></span><span title="OpEnAPi" class="flagged"></span><span title="OpEnAPI" class="flagged"></span><span title="OpENapi" class="flagged"></span><span title="OpENapI" class="flagged"></span><span title="OpENaPi" class="flagged"></span><span title="OpENaPI" class="flagged"></span><span title="OpENApi" class="flagged"></span><span title="OpENApI" class="flagged"></span><span title="OpENAPi" class="flagged"></span><span title="OpENAPI" class="flagged"></span><span title="OPenapi" class="flagged"></span><span title="OPenapI" class="flagged"></span><span title="OPenaPi" class="flagged"></span><span title="OPenaPI" class="flagged"></span><span title="OPenApi" class="flagged"></span><span title="OPenApI" class="flagged"></span><span title="OPenAPi" class="flagged"></span><span title="OPenAPI" class="flagged"></span><span title="OPeNapi" class="flagged"></span><span title="OPeNapI" class="flagged"></span><span title="OPeNaPi" class="flagged"></span><span title="OPeNaPI" class="flagged"></span><span title="OPeNApi" class="flagged"></span><span title="OPeNApI" class="flagged"></span><span title="OPeNAPi" class="flagged"></span><span title="OPeNAPI" class="flagged"></span><span title="OPEnapi" class="flagged"></span><span title="OPEnapI" class="flagged"></span><span title="OPEnaPi" class="flagged"></span><span title="OPEnaPI" class="flagged"></span><span title="OPEnApi" class="flagged"></span><span title="OPEnApI" class="flagged"></span><span title="OPEnAPi" class="flagged"></span><span title="OPEnAPI" class="flagged"></span><span title="OPENapi" class="flagged"></span><span title="OPENapI" class="flagged"></span><span title="OPENaPi" class="flagged"></span><span title="OPENaPI" class="flagged"></span><span title="OPENApi" class="flagged"></span><span title="OPENApI" class="flagged"></span><span title="OPENAPi" class="flagged"></span><span title="OPENAPI" class="flagged"></span></div>
+<div class="key"><span>1 approved</span><span>127 flagged</span></div>
+<output aria-live="polite">OpenAPI · Approved</output>
+</section><figcaption>Click a letter to flip its case. Each square represents one spelling. The outline follows yours.</figcaption></figure>
+<script>
+{
+ const panel=document.querySelector('#variants');
+ const keys=[...panel.querySelectorAll('button')], cells=panel.querySelectorAll('.casegrid span');
+ let current;
+ function draw(){
+  const word=keys.map(k=>k.textContent).join('');
+  const index=keys.reduce((n,k)=>2*n+Number(k.textContent===k.textContent.toUpperCase()),0);
+  if(current) current.classList.remove('current');
+  current=cells[index];
+  current.classList.add('current');
+  panel.querySelector('output').textContent=word+(word==='OpenAPI'?' · Approved':' · Flagged');
+  keys.forEach(k=>k.setAttribute('aria-label','Change '+k.textContent+' to '+(k.textContent===k.textContent.toUpperCase()?'lowercase':'uppercase')));
+ }
+ keys.forEach(k=>k.onclick=()=>{
+  const c=k.textContent;
+  k.textContent=c===c.toUpperCase()?c.toLowerCase():c.toUpperCase();
+  draw();
+ });
+ draw();
+}
+</script>
+
+<p>Those instructions go into the OpenType glyph substitution table, GSUB. Each letter in a match gets an alternate glyph with a little piece of a wavy line underneath. Set the letters next to each other and the pieces join up.</p>
+<p>This works offline in editors with contextual alternates enabled.</p>
+<h2>Can you measure how much a paragraph sounds like your docs?</h2>
+<p>I also tried giving the font a second job. Shu used the choice of glyph to show a prediction. I wanted to see what I could get out of the distance between glyphs.</p>
+<p>For the sample I used 29 pages each from <a href="https://docs.docsalot.dev/">DocsAlot</a> and <a href="https://docs.backboard.io/">Backboard</a>. I trained a logistic regression to tell the two collections apart using the frequencies of adjacent letters within words. For a custom URL, the browser compares chunks of your page against those 58 reference pages.</p>
+<p>This time I deliberately ignored case. That leaves 26 × 26 possible letter pairs. Each gets a weight in the font’s positioning table, GPOS, where a type designer might ordinarily adjust the space between an A and a V.</p>
+<p>Take “docs”. In <a href="https://github.com/slashml/stylefont/blob/main/DocsAlot.json">our font</a>, the weights for “do”, “oc” and “cs” are −50, −40 and −30. The typesetter adds those adjustments as it lays out the word. Measure it once with kerning on and once with kerning off. The ordinary widths of the letters cancel out.</p>
+<figure id="pairs" class="viz"><section aria-label="How kerning changes the width of docs">
+<div class="pairs" role="group" aria-label="Select a pair to isolate its contribution">
+<button type="button" aria-pressed="false">do −50</button>
+<button type="button" aria-pressed="false">oc −40</button>
+<button type="button" aria-pressed="false">cs −30</button>
+<button type="button" aria-pressed="true">All</button></div>
+<svg viewBox="0 0 470 258" role="img" aria-label="Before and after applying the selected kerning weights">
+<path d="M104 12V235 M335.4 12V235" stroke="#b4bfce" stroke-dasharray="3 4"/>
+<text x="12" y="73">Normal</text><text x="12" y="189">Adjusted</text>
+<text x="350" y="73">2,314</text><text class="selected" x="350" y="189" id="units">2,194</text>
+<path d="M104 108H335.4 M104 224H335.4" stroke="#cbd3df"/>
+<g id="marks"><rect x="104" y="132" width="57.7" height="91" fill="#e9efff"></rect><rect x="161.7" y="132" width="56" height="91" fill="#e9efff"></rect><rect x="217.7" y="132" width="53" height="91" fill="#e9efff"></rect><rect x="270.7" y="132" width="52.7" height="91" fill="#e9efff"></rect><path d="M323.4 128V237 M323.4 233H335.4" stroke="#244fba" stroke-width="2" fill="none"></path></g><g id="rows"><text x="104" y="100" class="letters">d</text><text x="166.7" y="100" class="letters">o</text><text x="226.7" y="100" class="letters">c</text><text x="282.7" y="100" class="letters">s</text><text x="104" y="216" class="letters selected">d</text><text x="161.7" y="216" class="letters selected">o</text><text x="217.7" y="216" class="letters selected">c</text><text x="270.7" y="216" class="letters selected">s</text></g>
+</svg>
+<output aria-live="polite">−50 − 40 − 30 = −120 font units</output></section>
+<figcaption>Select a pair to highlight its letters and apply just its weight. Choose All to see the combined change.</figcaption>
+</figure>
+<script>
+(()=>{
+ const panel=document.querySelector('#pairs'), buttons=[...panel.querySelectorAll('button')];
+ const advances=[627,600,560,527],weights=[-50,-40,-30];
+ const svg=(id,tag,attrs,text='')=>{const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);el.textContent=text;panel.querySelector(id).append(el)};
+ function draw(idx){
+  const all=idx===3, delta=all?-120:weights[idx];
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===idx)));
+  panel.querySelector('#marks').replaceChildren();panel.querySelector('#rows').replaceChildren();
+  for(let line=0;line<2;line++){
+   let x=104,y=100+line*116;
+   for(let i=0;i<4;i++){
+    const on=all||i===idx||i===idx+1;
+    const dx=(advances[i]+(line&&(all||i===idx)?weights[i]||0:0))/10;
+    if(on&&line)svg('#marks','rect',{x,y:y-84,width:dx,height:91,fill:'#e9efff'});
+    svg('#rows','text',{x,y,class:'letters'+(on&&line?' selected':'')},'docs'[i]);x+=dx;
+   }
+   if(line)svg('#marks','path',{d:'M'+x+' 128V237 M'+x+' 233H335.4',stroke:'#244fba','stroke-width':2,fill:'none'});
+  }
+  panel.querySelector('#units').textContent=(2314+delta).toLocaleString('en-US');
+  panel.querySelector('output').textContent=(all?'−50 − 40 − 30 = −120':buttons[idx].textContent.slice(0,2)+'   2,314 − '+(-delta)+' = '+(2314+delta).toLocaleString('en-US'))+' font units';
+ }
+ buttons.forEach((b,i)=>b.onclick=()=>draw(i));draw(3);
+})();
+</script>
+
+</article></main></body></html>
